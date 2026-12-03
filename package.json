@@ -1,0 +1,11 @@
+{
+  "name": "appsbylokesh-website",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "html": "cd source && python build.py",
+    "dev": "node dev-server.js",
+    "test": "node --test"
+  }
+}

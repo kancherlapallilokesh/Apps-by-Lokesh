@@ -11,8 +11,11 @@ Brand colours: navy `#0B1220` + lime `#9BE931`. Fonts: Space Grotesk (headings),
 
 ```
 appsbylokesh-website/
-├── index.html              ← THE WEBSITE. One file with all images built in. Upload only this to go live.
+├── index.html              ← THE WEBSITE. One file with all images built in. The main page.
 ├── README.md               ← this file
+├── api/                    ← Razorpay server functions
+├── terms / privacy / refund / contact .html
+├── dev-server.js, test/    ← local testing
 ├── source/
 │   ├── src.html            ← editable source (images are placeholders like __IC_igdown__)
 │   ├── build.py            ← rebuilds ../index.html from src.html + assets
@@ -39,13 +42,12 @@ const CONFIG = {
 };
 ```
 
-1. **PAYMENT_LINK**: create a Payment Link (or Payment Page) in the Razorpay dashboard for ₹199 and paste it here.
-   Until you do, "Pay & Join" sends the student's details to your WhatsApp instead.
+1. **Razorpay**: set up online checkout (see "Razorpay setup" below). `PAYMENT_LINK` is only a backup.
 2. **SEATS_BOOKED**: update it each week with the real number of paid seats. The "seats left" panel, progress bar and sticky bar update from it.
 3. **RECENT**: optional. Only add real attendees who agreed to be shown.
 4. **Bharat Yatra link**: in the `APPS` list, replace the Play Store *search* link with the real app link once you have it.
 
-Razorpay usually asks for **Privacy Policy, Terms & Conditions and Refund Policy** pages before activating payments. Add them before launch.
+Read `terms.html`, `privacy.html`, `refund.html` and `contact.html` and change anything that is not how you operate.
 
 ---
 
@@ -81,13 +83,35 @@ The countdowns (top strip, booking card, sticky bar) work out the **next Sunday 
 
 ---
 
-## Deploy (free)
+## Razorpay setup
 
-**Vercel:** vercel.com → Add New → Project → drag-drop a folder containing only `index.html` → Deploy. Add your domain (for example appsbylokesh.in) under Settings → Domains.
+The checkout needs a small server part (`api/`) that holds your secret key.
 
-**Netlify:** app.netlify.com/drop → drag the folder with `index.html`.
+1. In the Razorpay Dashboard, switch to **Test Mode** and generate API keys.
+2. Copy `.env.example` to `.env` and paste the keys. Never share the secret.
+3. Run `node dev-server.js` and open http://localhost:3000. Pay with a Razorpay test method.
+4. Deploy (below), adding `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in Vercel -> Settings -> Environment Variables.
+5. After KYC is approved, replace the test keys with **live** keys in Vercel and redeploy.
+6. In the Razorpay Dashboard, keep payment capture set to **automatic**.
 
-**GitHub Pages:** push `index.html` to a repo → Settings → Pages → Deploy from branch.
+Registrations: Razorpay Dashboard -> Transactions -> Payments. Name, email, WhatsApp, profession, language and batch are in each payment's **Notes**. Only count payments marked **Captured**.
+
+Seats are not limited automatically: update `SEATS_BOOKED` yourself.
+
+Tests: `node --test`
+
+---
+
+## Deploy
+
+Use **Vercel** (static drag-and-drop hosts and GitHub Pages will not run `api/`). From this folder:
+
+```
+npx vercel          # preview
+npx vercel --prod   # live
+```
+
+Add your domain under Settings -> Domains.
 
 ---
 
