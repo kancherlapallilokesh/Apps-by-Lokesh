@@ -8,5 +8,6 @@ export async function POST(request) {
   if (!orderId || !paymentId || !signature) return json({ verified: false }, 400);
   if (!validSignature(orderId, paymentId, signature, k.secret)) return json({ verified: false }, 400);
   console.log("Payment verified:", orderId, paymentId);
-  return json({ verified: true, paymentId });
+  // The group link is only ever sent after a verified payment. Set WHATSAPP_GROUP_LINK in Vercel, never in the code.
+  return json({ verified: true, paymentId, groupLink: process.env.WHATSAPP_GROUP_LINK || "" });
 }
