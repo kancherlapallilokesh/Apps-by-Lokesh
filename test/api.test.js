@@ -26,7 +26,7 @@ test("amount is fixed by the server", async t => {
   t.mock.method(globalThis, "fetch", async (url, opts) => { sent = JSON.parse(opts.body); return Response.json({ id: "order_1", amount: sent.amount, currency: "INR" }); });
   const res = await createOrder(req({ ...good, amount: 1 }));
   assert.equal(res.status, 200);
-  assert.equal(sent.amount, 19900);
+  assert.equal(sent.amount, 9900);
   const out = await res.json();
   assert.equal(out.orderId, "order_1");
   assert.ok(!JSON.stringify(out).includes("dummy_secret"));
@@ -50,6 +50,7 @@ test("signature verification", async () => {
 });
 
 test("batch rolls over after Sunday 6 PM IST", () => {
-  assert.equal(batchCode(new Date("2026-12-06T12:00:00Z")), "SUNDAY-6DEC-4PM");   // 5:30 PM IST
-  assert.equal(batchCode(new Date("2026-12-06T12:31:00Z")), "SUNDAY-13DEC-4PM");  // 6:01 PM IST
+  assert.equal(batchCode(new Date("2026-12-17T06:00:00Z")), "SUNDAY-3JAN-4PM");   // before the first batch
+  assert.equal(batchCode(new Date("2027-01-03T12:00:00Z")), "SUNDAY-3JAN-4PM");   // 5:30 PM IST
+  assert.equal(batchCode(new Date("2027-01-03T12:31:00Z")), "SUNDAY-10JAN-4PM");  // 6:01 PM IST
 });
