@@ -43,8 +43,13 @@ test("signature verification", async () => {
   setKeys();
   const sig = createHmac("sha256", "dummy_secret").update("order_1|pay_1").digest("hex");
   const body = { razorpay_order_id: "order_1", razorpay_payment_id: "pay_1", razorpay_signature: sig };
-  assert.equal((await verify(req(body))).status, 200);
-  assert.equal((await verify(req({ ...body, razorpay_payment_id: "pay_2" }))).status, 400);
+  process.env.WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/test";
+  const paid = await verify(req(body));
+  assert.equal(paid.status, 200);
+  assert.equal((await paid.json()).groupLink, "https://chat.whatsapp.com/test");
+  const forged = await verify(req({ ...body, razorpay_payment_id: "pay_2" }));
+  assert.equal(forged.status, 400);
+  assert.ok(!(await forged.text()).includes("chat.whatsapp.com"));
   assert.equal((await verify(req({ ...body, razorpay_signature: "abc" }))).status, 400);
   assert.equal((await verify(req({}))).status, 400);
 });
