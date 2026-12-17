@@ -101,6 +101,8 @@ Registrations: Razorpay Dashboard -> Transactions -> Payments. Name, email, What
 
 Seats are not limited automatically: update `SEATS_BOOKED` yourself.
 
+WhatsApp group: the invite link is shown only after a verified payment. It is the `WHATSAPP_GROUP_LINK` environment variable in Vercel. To use a new group, change it there and redeploy. Do not put it in the code (the repo is public).
+
 Tests: `node --test`
 
 ---
