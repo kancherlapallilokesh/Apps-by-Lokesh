@@ -1,7 +1,7 @@
 # appsbylokesh — Sunday Workshop Website
 
 Booking website for the live Sunday workshop **"Build your own Android app with AI in 2 hours"**.
-Every Sunday, 4:00 PM – 6:00 PM IST · ₹199 incl. GST · Telugu & English.
+Every Sunday, 4:00 PM – 6:00 PM IST · ₹99 incl. GST · Telugu & English.
 
 Brand colours: navy `#0B1220` + lime `#9BE931`. Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (code).
 
@@ -36,6 +36,7 @@ Open `index.html` (or `source/src.html`) and find the **SETTINGS** block near th
 const CONFIG = {
   PAYMENT_LINK: "",          // your Razorpay payment link, e.g. "https://rzp.io/l/xxxx"
   WHATSAPP: "918790758588",
+  FIRST_BATCH: "2027-01-03", // a Sunday; also set it in api/_shared.js
   TOTAL_SEATS: 100,
   SEATS_BOOKED: 0,           // update with the REAL number of paid seats
   RECENT: []                 // real attendees who agreed, e.g. ["Ravi K. · Student"]
@@ -47,7 +48,7 @@ const CONFIG = {
 3. **RECENT**: optional. Only add real attendees who agreed to be shown.
 4. **Bharat Yatra link**: in the `APPS` list, replace the Play Store *search* link with the real app link once you have it.
 
-Read `terms.html`, `privacy.html`, `refund.html` and `contact.html` and change anything that is not how you operate.
+Read `terms.html`, `privacy.html`, `refund.html` and `contact.html` and change anything that is not how you operate. Then run `python build.py` in `source/`: the pop-ups on the main page take their text from these files.
 
 ---
 
@@ -79,7 +80,9 @@ Where things live in the code:
 | Mentor text, stats, social links | `<section id="mentor">` |
 | Colours | `:root{...}` at the top of `<style>` |
 
-The countdowns (top strip, booking card, sticky bar) work out the **next Sunday 4:00 PM IST** on their own. Nothing to change each week.
+The countdowns (top strip, booking card, sticky bar) show `FIRST_BATCH` (Sunday 3 January 2027) until 6 PM IST that day, then move to the **next Sunday 4:00 PM IST** on their own. To skip ahead to a later Sunday, change `FIRST_BATCH` in `index.html`, `source/src.html` and `api/_shared.js`.
+
+The price charged is `PRICE_PAISE` in `api/_shared.js` (9900 = ₹99). If you change it, change the price text on the page too.
 
 ---
 
@@ -120,8 +123,7 @@ Add your domain under Settings -> Domains.
 - WhatsApp: +91 87907 58588
 - Email: appsbylokesh@gmail.com
 - Instagram: instagram.com/apps_by_lokesh
-- YouTube: youtube.com/@apps_by_lokesh
 - LinkedIn: linkedin.com/in/kancherlapallilokesh
 - GitHub: github.com/kancherlapallilokesh
 
-© 2026 Apps By Lokesh · Guntur, Andhra Pradesh, India
+© 2027 Apps By Lokesh · Guntur, Andhra Pradesh, India

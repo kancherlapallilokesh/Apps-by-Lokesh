@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>appsbylokesh · Sunday Workshop</title>
-<meta name="description" content="Build your own Android app with AI in a 2-hour live Sunday workshop. 4:00 PM – 6:00 PM IST, Telugu & English, ₹199.">
+<meta name="description" content="Build your own Android app with AI in a 2-hour live Sunday workshop. 4:00 PM – 6:00 PM IST, Telugu & English, ₹99.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @keyframes pulse{50%{opacity:.25}}
 .hero h1{font-size:clamp(42px,5.8vw,72px);letter-spacing:-.04em}
 .rot{display:inline-block;color:var(--lime)}
+.promo{margin-top:24px;padding:14px 18px;border:1px solid var(--lb);border-radius:14px;background:var(--lt);max-width:56ch}.promo b{color:var(--lime)}
 .pricebox{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
 .price{font:700 40px "Space Grotesk",sans-serif}.price s{font-size:20px;color:var(--mute);margin-left:8px;font-weight:500}
 .price small{display:block;font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.04em}
@@ -373,6 +374,12 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 .agree{margin:10px 0 0;text-align:center;font-size:12px;opacity:.7}
 .agree a,.copy a{text-decoration:underline}
 .pay:disabled{opacity:.6;cursor:wait}
+/* policy pop-ups: text comes from terms/privacy/refund/contact.html at build time */
+.legal{width:min(720px,calc(100vw - 24px));max-height:86vh;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:#DCE3EE;overflow:auto}
+.legal::backdrop{background:rgba(4,7,13,.78)}
+.legal .ltext{padding:26px clamp(18px,4vw,34px) 34px}
+.legal h1{font-size:clamp(24px,4vw,32px);color:#fff;padding-right:48px}.legal h2{font-size:18px;letter-spacing:0;color:#fff;margin:24px 0 6px}.legal p{margin-top:8px}
+.legal .x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -382,7 +389,6 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 <symbol id="i-li" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
 <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></symbol>
-<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
 <symbol id="i-em" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
 <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
@@ -397,7 +403,7 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
 </svg>
 
-<div class="strip">Next live batch: <span id="stripDate">Sunday</span> · 4:00 PM – 6:00 PM IST · starts in <span id="stripCd" class="nowrap">—</span> · <a href="#register">Reserve seat · ₹199</a></div>
+<div class="strip">Next live batch: <span id="stripDate">Sunday</span> · 4:00 PM – 6:00 PM IST · starts in <span id="stripCd" class="nowrap">—</span> · <a href="#register">Reserve seat · ₹99</a></div>
 
 <nav aria-label="Main">
 <div class="wrap">
@@ -410,12 +416,13 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 <header class="band glow grid-bg" id="top">
 <div class="wrap hero">
 <div>
-<div class="tags"><span class="tag live">Live every Sunday</span><span class="tag">4:00 PM – 6:00 PM IST</span><span class="tag">Telugu &amp; English</span></div>
+<div class="tags"><span class="tag live">Live on <span class="bDate">Sunday</span></span><span class="tag">4:00 PM – 6:00 PM IST</span><span class="tag">Telugu &amp; English</span></div>
 <h1>Build your own<br><span class="rot" id="rot">Android app</span><br>with AI in 2 hours</h1>
 <p class="lead">No coding background needed. Join a live session, watch a real app get built from scratch with AI, and walk away knowing how to build, monetize and publish your own on the Play Store.</p>
+<p class="promo"><b>Got ₹100? That's enough.</b> Learn to build apps with AI in a 2-hour live session for only ₹99.</p>
 <div class="pricebox">
 <a class="btn" href="#register">Claim my seat →</a>
-<div class="price">₹199<s>₹999</s><small>ONE-TIME · INCL. GST</small></div>
+<div class="price">₹99<s>₹999</s><small>ONE-TIME · INCL. GST</small></div>
 </div>
 <ul class="ticks"><li>No coding needed</li><li>Play Store ready</li><li>AdMob ads</li><li>Live Q&amp;A</li></ul>
 </div>
@@ -463,7 +470,7 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 <div class="wrap stats">
 <div class="card stat"><b>2</b><span>Hours, fully live</span></div>
 <div class="card stat"><b>8</b><span>Steps idea → Play Store</span></div>
-<div class="card stat"><b>₹199</b><span>One-time, incl. GST</span></div>
+<div class="card stat"><b>₹99</b><span>One-time, incl. GST</span></div>
 <div class="card stat"><b>0</b><span>Coding experience needed</span></div>
 </div>
 </section>
@@ -561,7 +568,6 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 <a href="https://www.linkedin.com/in/kancherlapallilokesh/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-li"/></svg>LinkedIn</a>
 <a href="https://github.com/kancherlapallilokesh" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a>
 <a href="https://www.instagram.com/apps_by_lokesh/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>Instagram</a>
-<a href="https://www.youtube.com/@apps_by_lokesh" target="_blank" rel="noopener"><svg class="ico"><use href="#i-yt"/></svg>YouTube</a>
 <a href="mailto:appsbylokesh@gmail.com"><svg class="ico"><use href="#i-em"/></svg>appsbylokesh@gmail.com</a>
 </div>
 </div>
@@ -584,7 +590,7 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 <div class="seats">
 <div class="top"><em>● SEATS ARE OPEN</em><b id="pct">0% FILLED</b></div>
 <div class="sgrid">
-<div><small>PRICE</small><div class="big">₹199</div><small>TO RESERVE</small></div>
+<div><small>PRICE</small><div class="big">₹99</div><small>TO RESERVE</small></div>
 <hr>
 <div><small>ONLY</small><div class="big lime" id="left">100</div><small>SEATS LEFT</small></div>
 </div>
@@ -601,14 +607,14 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 <div class="seg" role="group" aria-labelledby="lgL"><button type="button" aria-pressed="true" data-lg="Telugu">● Telugu</button><button type="button" aria-pressed="false" data-lg="English">English</button></div>
 <div class="batch"><div><small>✓ YOUR WEBINAR BATCH</small><b id="sBatch">—</b><span id="sBatchSub">Live workshop</span></div><div class="dt"><b id="sDate">—</b><span>4:00 PM IST</span></div></div>
 </div>
-<button class="pay" type="submit" id="payNow">PAY &amp; JOIN · ₹199 →</button>
+<button class="pay" type="submit" id="payNow">PAY &amp; JOIN · ₹99 →</button>
 <p class="payerr" id="payErr" role="alert" hidden></p>
-<p class="agree">By paying you agree to our <a href="/terms.html" target="_blank">Terms</a>, <a href="/privacy.html" target="_blank">Privacy Policy</a> and <a href="/refund.html" target="_blank">Refund Policy</a>.</p>
+<p class="agree">By paying you agree to our <a href="terms.html" target="_blank">Terms</a>, <a href="privacy.html" target="_blank">Privacy Policy</a> and <a href="refund.html" target="_blank">Refund Policy</a>.</p>
 </form>
 <div class="done" id="done">
 <svg width="72" height="72" aria-hidden="true"><use href="#logo"/></svg>
 <h3 id="dHead">Almost there, <span id="dName"></span>!</h3>
-<p id="dText">Complete the ₹199 payment to lock your seat for <b id="dDate" style="color:var(--ink)"></b>. Your joining link comes on WhatsApp.</p>
+<p id="dText">Complete the ₹99 payment to lock your seat for <b id="dDate" style="color:var(--ink)"></b>. Your joining link comes on WhatsApp.</p>
 <a class="btn" id="payBtn" href="#" target="_blank" rel="noopener">Continue to payment →</a>
 </div>
 <div class="trust">
@@ -629,7 +635,6 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 <div class="fsoc"><small>CONNECT WITH US</small>
 <div>
 <a href="mailto:appsbylokesh@gmail.com"><svg class="ico"><use href="#i-em"/></svg>Email</a>
-<a href="https://www.youtube.com/@apps_by_lokesh" target="_blank" rel="noopener"><svg class="ico"><use href="#i-yt"/></svg>YouTube</a>
 <a href="https://www.instagram.com/apps_by_lokesh/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>Instagram</a>
 <a href="https://www.linkedin.com/in/kancherlapallilokesh/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-li"/></svg>LinkedIn</a>
 <a href="https://github.com/kancherlapallilokesh" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a>
@@ -645,30 +650,52 @@ footer ul a i{width:28px;height:28px;border-radius:8px;background:var(--card);bo
 </ul></div>
 <div><h4>Our apps</h4><ul id="footApps"></ul></div>
 <div><h4>Support</h4><ul>
-<li><a href="/contact.html"><i><svg class="ico"><use href="#i-em"/></svg></i>Contact</a></li>
+<li><a href="contact.html"><i><svg class="ico"><use href="#i-em"/></svg></i>Contact</a></li>
 <li><a href="https://wa.me/918790758588" target="_blank" rel="noopener"><i><svg class="ico"><use href="#i-wa"/></svg></i>WhatsApp</a></li>
 <li><a href="https://wa.me/918790758588?text=Hi%2C%20I%20want%20to%20report%20an%20issue." target="_blank" rel="noopener"><i><svg class="ico"><use href="#i-life"/></svg></i>Report issue</a></li>
 <li><a href="https://wa.me/918790758588?text=Hi%2C%20I%20want%20an%20Android%20app%20built%20for%20my%20business." target="_blank" rel="noopener"><i><svg class="ico"><use href="#i-bag"/></svg></i>Hire us for an app</a></li>
 </ul></div>
 </div>
-<div class="copy"><span>© 2026 Apps By Lokesh</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a> · <a href="/contact.html">Contact</a></span><span>Guntur, Andhra Pradesh, India</span></div>
+<div class="copy"><span>© 2027 Apps By Lokesh</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></span><span>Guntur, Andhra Pradesh, India</span></div>
 </footer>
 
 <div class="hurry" id="hurry" role="region" aria-label="Reserve your seat">
 <div class="wrap">
 <div class="fire" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-5.6-3.6-8.2-.6 1.6-1.4 2.6-2.6 3.2C12.6 7 11 4 8.6 2c.3 3.4-3.6 6.6-3.6 11.4C5 18.6 8 22 12 22z"/><path d="M12 19c-1.7 0-3-1.2-3-2.9 0-1.8 1.6-2.8 2.2-4.1.9 1.3 3.8 2.3 3.8 4.3 0 1.6-1.3 2.7-3 2.7z"/></svg></div>
 <div class="hcd"><small><span class="hl2">HURRY — </span>BATCH STARTS IN</small><b id="hurryCd">--:--:--</b></div>
-<div class="hmsg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Live this Sunday 4:00 PM – 6:00 PM ·<span id="hurrySeats">Only 100 seats per batch</span></div>
-<a class="hbtn" href="#register"><span class="hl2">RESERVE MY SEAT</span><span class="hs">BOOK ₹199</span> ›</a>
+<div class="hmsg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><span class="bDate" style="margin:0">Sunday</span> · 4–6 PM ·<span id="hurrySeats">Only 100 seats per batch</span></div>
+<a class="hbtn" href="#register"><span class="hl2">RESERVE MY SEAT</span><span class="hs">BOOK ₹99</span> ›</a>
 </div>
 </div>
 
+<dialog class="legal" id="dlg-terms" aria-label="Terms &amp; Conditions"><button type="button" class="x" aria-label="Close">×</button><div class="ltext"><h1>Terms &amp; Conditions</h1><p>Last updated: 17 December 2026</p>
+<p>These terms apply when you register for a workshop run by Apps By Lokesh.</p>
+<h2>The workshop</h2><p>A 2-hour live online session, held on Sunday from 4:00 PM to 6:00 PM IST, in Telugu and English. The fee is ₹99 per person per batch.</p>
+<h2>Registration and access</h2><p>Your seat is confirmed after successful payment. The joining link is sent to the WhatsApp number you register with. It is for your personal use only; please do not share it, record or redistribute the session.</p>
+<h2>Payments</h2><p>Payments are processed by Razorpay. We do not receive or store your card, UPI PIN or bank login details.</p>
+<h2>No earnings guarantee</h2><p>We teach how apps are built and monetised. We do not promise any income, downloads or Play Store approval.</p>
+<h2>Changes</h2><p>If we have to reschedule or cancel a batch, you may move to another batch or take a full refund. See the <a href="refund.html">Refund Policy</a>.</p>
+<h2>Law</h2><p>These terms are governed by the laws of India, with courts at Guntur, Andhra Pradesh.</p>
+<h2>Contact</h2><p><a href="mailto:appsbylokesh@gmail.com">appsbylokesh@gmail.com</a> · WhatsApp +91 87907 58588</p></div></dialog>
+<dialog class="legal" id="dlg-privacy" aria-label="Privacy Policy"><button type="button" class="x" aria-label="Close">×</button><div class="ltext"><h1>Privacy Policy</h1><p>Last updated: 3 December 2026</p>
+<h2>What we collect</h2><p>When you register: your name, email address, WhatsApp number, profession and preferred language.</p>
+<h2>Why</h2><p>To book your seat, send your joining link, support you, and keep payment records.</p>
+<h2>Who receives it</h2><p>Your details are sent to Razorpay to process the payment. Our website host processes requests to run this site. If you contact us on WhatsApp, WhatsApp processes that conversation. We do not sell your data.</p>
+<h2>Retention and your rights</h2><p>We keep registration and payment records as long as needed for the workshop and for legal and tax obligations. You can ask us to see, correct or delete your data by writing to <a href="mailto:appsbylokesh@gmail.com">appsbylokesh@gmail.com</a>.</p></div></dialog>
+<dialog class="legal" id="dlg-refund" aria-label="Refund &amp; Cancellation Policy"><button type="button" class="x" aria-label="Close">×</button><div class="ltext"><h1>Refund &amp; Cancellation Policy</h1><p>Last updated: 3 December 2026</p>
+<h2>Cancelling your seat</h2><p>Cancel at least 24 hours before your batch starts to get a full refund. After that, and for missed sessions, the fee is not refundable.</p>
+<h2>If we cancel or reschedule</h2><p>You can choose a full refund or move to another batch.</p>
+<h2>Duplicate or failed payments</h2><p>If you were charged twice, or money was debited but your seat was not confirmed, we will refund the extra or unconfirmed amount.</p>
+<h2>How to request</h2><p>Email <a href="mailto:appsbylokesh@gmail.com">appsbylokesh@gmail.com</a> or WhatsApp +91 87907 58588 with your name and Payment ID. Approved refunds go to the original payment method, usually within 5–7 working days.</p></div></dialog>
+<dialog class="legal" id="dlg-contact" aria-label="Contact Us"><button type="button" class="x" aria-label="Close">×</button><div class="ltext"><h1>Contact Us</h1><p>Last updated: 3 December 2026</p>
+<p>Apps By Lokesh<br>Guntur, Andhra Pradesh, India</p><p>Email: <a href="mailto:appsbylokesh@gmail.com">appsbylokesh@gmail.com</a><br>WhatsApp / Phone: <a href="https://wa.me/918790758588">+91 87907 58588</a></p></div></dialog>
 <script>
 {
 /* ============ SETTINGS: edit these each batch ============ */
 const CONFIG = {
   PAYMENT_LINK: "",          // backup only: used if online checkout (/api) is unavailable
   WHATSAPP: "918790758588",
+  FIRST_BATCH: "2027-01-03", // a Sunday. Shown until 6 PM IST that day, then rolls to the next Sunday. Keep the same date in api/_shared.js
   TOTAL_SEATS: 100,
   SEATS_BOOKED: 0,           // update with the REAL number of paid seats
   RECENT: []                 // real attendees who agreed, e.g. ["Ravi K. · Student", "Sita P. · Working professional"]
@@ -732,7 +759,7 @@ const aIco = {
 const aud = [["cap","College students","Build a real project for your resume or final-year submission and stand out in interviews."],["bag","Working professionals","Learn a high-value skill on a Sunday and start building side-income apps with AI."],["rocket","Business owners & freelancers","Turn your business idea into an app, or start offering app development to clients."]];
 $("aud").innerHTML = aud.map(a => `<div class="card aud"><div class="ai"><svg viewBox="0 0 24 24" aria-hidden="true">${aIco[a[0]]}</svg></div><h3>${a[1].replace("&","&amp;")}</h3><p>${a[2]}</p><a href="#register">Register now →</a></div>`).join("");
 
-const faqs = [["How much does it cost?","₹199 including GST for the full 2-hour live workshop. No hidden charges."],["Do I need coding knowledge?","No. We build everything with AI tools step by step, and every prompt is explained so complete beginners can follow."],["What will I learn in 2 hours?","How to plan an app, generate Android screens with AI, connect Firebase, add AdMob ads, create a release build and prepare it for the Play Store."],["Do I need a laptop?","A laptop or desktop is best if you want to build along. You can still join and watch the full session on your phone."],["Which language is the workshop in?","Telugu and English. Explanations are in Telugu with technical terms in English."],["When is it and how do I join?","Every Sunday, 4:00 PM – 6:00 PM IST, online. After payment, your joining link is sent to your WhatsApp number."],["Can I really earn money from apps?","Yes, apps can earn through ads and paid features, but income depends on your idea, downloads and effort. We show you how it works; we don't promise earnings."],["Will there be live interaction?","Yes. You can ask questions in chat throughout, and the last 20 minutes are a dedicated live Q&A."],["Are seats limited?","Yes, each batch is limited to " + CONFIG.TOTAL_SEATS + " seats so everyone gets their questions answered."]];
+const faqs = [["How much does it cost?","₹99 including GST for the full 2-hour live workshop. No hidden charges."],["Do I need coding knowledge?","No. We build everything with AI tools step by step, and every prompt is explained so complete beginners can follow."],["What will I learn in 2 hours?","How to plan an app, generate Android screens with AI, connect Firebase, add AdMob ads, create a release build and prepare it for the Play Store."],["Do I need a laptop?","A laptop or desktop is best if you want to build along. You can still join and watch the full session on your phone."],["Which language is the workshop in?","Telugu and English. Explanations are in Telugu with technical terms in English."],["When is it and how do I join?","Next batch: " + (b => `Sunday, ${b.getUTCDate()} ${["January","February","March","April","May","June","July","August","September","October","November","December"][b.getUTCMonth()]} ${b.getUTCFullYear()}`)(nextBatch().day) + ", 4:00 PM – 6:00 PM IST, online. After payment, your joining link is sent to your WhatsApp number."],["Can I really earn money from apps?","Yes, apps can earn through ads and paid features, but income depends on your idea, downloads and effort. We show you how it works; we don't promise earnings."],["Will there be live interaction?","Yes. You can ask questions in chat throughout, and the last 20 minutes are a dedicated live Q&A."],["Are seats limited?","Yes, each batch is limited to " + CONFIG.TOTAL_SEATS + " seats so everyone gets their questions answered."]];
 $("faqs").innerHTML = faqs.map((f,i) => `<details${i===0?" open":""}><summary>${f[0]}</summary><p>${esc(f[1])}</p></details>`).join("");
 
 /* rotating word */
@@ -749,13 +776,15 @@ if (CONFIG.RECENT.length){
   $("recent").innerHTML = chips + chips; $("recentBox").hidden = false;
 }
 
-/* next Sunday 4 PM IST; stays on current batch until 6 PM IST */
+/* FIRST_BATCH, then every next Sunday 4 PM IST; stays on current batch until 6 PM IST */
 function nextBatch(){
   const now = new Date(), ist = new Date(now.getTime() + 330*60000);
   const d = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()));
   let add = (7 - ist.getUTCDay()) % 7;
   if (add === 0 && ist.getUTCHours()*60 + ist.getUTCMinutes() >= 18*60) add = 7;
   d.setUTCDate(d.getUTCDate() + add);
+  const first = new Date(CONFIG.FIRST_BATCH + "T00:00:00Z");
+  if (d < first) d.setTime(first.getTime());
   return { start: new Date(d.getTime() + 16*3600000 - 330*60000), day: d };
 }
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -763,6 +792,7 @@ const pad = n => String(n).padStart(2,"0");
 function tick(){
   const b = nextBatch(), dd = b.day, short = `${dd.getUTCDate()} ${MON[dd.getUTCMonth()]}`;
   $("stripDate").textContent = `Sun, ${short}`;
+  document.querySelectorAll(".bDate").forEach(x => x.textContent = `Sun, ${short} ${dd.getUTCFullYear()}`);
   $("sBatch").textContent = `SUNDAY-${dd.getUTCDate()}${MON[dd.getUTCMonth()].toUpperCase()}-4PM`;
   $("sBatchSub").textContent = `Live workshop · ${short} · 4:00 PM – 6:00 PM`;
   $("sDate").textContent = `${short} ${dd.getUTCFullYear()}`;
@@ -850,7 +880,7 @@ async function pay(v){
     handler: async resp => {
       let ok = false;
       try { ok = (await post("/api/verify-payment", resp)).data?.verified === true; } catch {}
-      const help = `Hi Lokesh, I paid ₹199 for the Sunday Android AI workshop.\nName: ${v.nm}\nWhatsApp: +91 ${v.wa}\nBatch: ${order.notes.batch}\nLanguage: ${chosen}\nPayment ID: ${resp.razorpay_payment_id}`;
+      const help = `Hi Lokesh, I paid ₹99 for the Sunday Android AI workshop.\nName: ${v.nm}\nWhatsApp: +91 ${v.wa}\nBatch: ${order.notes.batch}\nLanguage: ${chosen}\nPayment ID: ${resp.razorpay_payment_id}`;
       if (ok) showDone(v, "You're in, ", `Payment received. Your seat is booked for ${when()}. Your joining link comes on WhatsApp. Payment ID: ${resp.razorpay_payment_id}`, "Send confirmation on WhatsApp →", waLink(help));
       else showDone(v, "Checking your payment, ", `We could not confirm your payment automatically. Please do not pay again. Send us your Payment ID: ${resp.razorpay_payment_id}`, "Send details on WhatsApp →", waLink(help));
     }
@@ -871,10 +901,20 @@ function showDone(v, head, text, label, href){
   $("done").scrollIntoView({ block: "center" });
 }
 
+/* policy links open as pop-ups; the separate pages stay as the fallback */
+document.addEventListener("click", e => {
+  if (e.target.closest(".legal .x") || e.target.matches("dialog.legal")){ e.target.closest("dialog").close(); return; }
+  const a = e.target.closest("a"), m = a && (a.getAttribute("href") || "").match(/^(terms|privacy|refund|contact)\.html$/);
+  if (!m || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  document.querySelectorAll("dialog.legal[open]").forEach(x => x.close());
+  const box = $("dlg-" + m[1]); box.showModal(); box.scrollTop = 0;
+});
+
 /* used only when online checkout is unavailable */
 function fallback(v, chosen){
-  const msg = `Hi Lokesh, I want to join the Sunday Android AI workshop (₹199).\nName: ${v.nm}\nEmail: ${v.em}\nWhatsApp: +91 ${v.wa}\nProfession: ${v.pr}\nLanguage: ${chosen}\nBatch: ${$("sBatch").textContent}`;
-  showDone(v, "Almost there, ", `Complete the ₹199 payment to lock your seat for ${when()}. Your joining link comes on WhatsApp.`,
+  const msg = `Hi Lokesh, I want to join the Sunday Android AI workshop (₹99).\nName: ${v.nm}\nEmail: ${v.em}\nWhatsApp: +91 ${v.wa}\nProfession: ${v.pr}\nLanguage: ${chosen}\nBatch: ${$("sBatch").textContent}`;
+  showDone(v, "Almost there, ", `Complete the ₹99 payment to lock your seat for ${when()}. Your joining link comes on WhatsApp.`,
     CONFIG.PAYMENT_LINK ? "Continue to payment →" : "Confirm on WhatsApp →", CONFIG.PAYMENT_LINK || waLink(msg));
 }
 }
