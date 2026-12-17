@@ -1,7 +1,7 @@
 // Shared by the API functions. Files starting with "_" are not exposed as routes on Vercel.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export const PRICE_PAISE = 19900; // ₹199. The server decides the amount, never the browser.
+export const PRICE_PAISE = 9900; // ₹99. The server decides the amount, never the browser.
 export const PROFESSIONS = ["College student", "Working professional", "Business owner", "Freelancer", "Other"];
 export const LANGUAGES = ["Telugu", "English"];
 
@@ -41,13 +41,17 @@ export function validSignature(orderId, paymentId, signature, secret) {
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-// Next Sunday batch (IST). Stays on today's batch until 6 PM, same rule as the website.
+export const FIRST_BATCH = "2027-01-03"; // a Sunday. Keep the same as CONFIG.FIRST_BATCH on the website.
+
+// FIRST_BATCH, then the next Sunday batch (IST). Stays on today's batch until 6 PM, same rule as the website.
 export function batchCode(now = new Date()) {
   const ist = new Date(now.getTime() + 330 * 60000);
   const d = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()));
   let add = (7 - ist.getUTCDay()) % 7;
   if (add === 0 && ist.getUTCHours() >= 18) add = 7;
   d.setUTCDate(d.getUTCDate() + add);
+  const first = new Date(FIRST_BATCH + "T00:00:00Z");
+  if (d < first) d.setTime(first.getTime());
   const mon = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getUTCMonth()];
   return `SUNDAY-${d.getUTCDate()}${mon}-4PM`;
 }
