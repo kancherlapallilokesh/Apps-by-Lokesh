@@ -44,7 +44,7 @@ const CONFIG = {
 ```
 
 1. **Razorpay**: set up online checkout (see "Razorpay setup" below). `PAYMENT_LINK` is only a backup.
-2. **SEATS_BOOKED**: update it each week with the real number of paid seats. The "seats left" panel, progress bar and sticky bar update from it.
+2. **Seats left**: counted live from Razorpay by `api/seats.js` (captured ₹99 payments for the current batch). `SEATS_BOOKED` is only a fallback if the API is down.
 3. **RECENT**: optional. Only add real attendees who agreed to be shown.
 4. **Bharat Yatra link**: in the `APPS` list, replace the Play Store *search* link with the real app link once you have it.
 
@@ -99,7 +99,7 @@ The checkout needs a small server part (`api/`) that holds your secret key.
 
 Registrations: Razorpay Dashboard -> Transactions -> Payments. Name, email, WhatsApp, profession, language and batch are in each payment's **Notes**. Only count payments marked **Captured**.
 
-Seats are not limited automatically: update `SEATS_BOOKED` yourself.
+Seats left are counted automatically from captured payments (`/api/seats`, cached ~20 s). Bookings are not blocked at 100 yet.
 
 WhatsApp group: the invite link is shown only after a verified payment. It is the `WHATSAPP_GROUP_LINK` environment variable in Vercel. To use a new group, change it there and redeploy. Do not put it in the code (the repo is public).
 

@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { POST as createOrder } from "./api/create-order.js";
 import { POST as verifyPayment } from "./api/verify-payment.js";
+import { GET as seats } from "./api/seats.js";
 
 if (existsSync(new URL(".env", import.meta.url))) process.loadEnvFile(new URL(".env", import.meta.url));
 
@@ -13,6 +14,11 @@ const port = Number(process.env.PORT) || 3000;
 
 createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
+  if (path === "/api/seats") {
+    const out = await seats();
+    res.writeHead(out.status, Object.fromEntries(out.headers));
+    return res.end(await out.text());
+  }
   if (api[path]) {
     if (req.method !== "POST") return res.writeHead(405).end();
     const chunks = []; let size = 0;

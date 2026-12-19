@@ -700,7 +700,7 @@ const CONFIG = {
   WHATSAPP: "918790758588",
   FIRST_BATCH: "2027-01-03", // a Sunday. Shown until 6 PM IST that day, then rolls to the next Sunday. Keep the same date in api/_shared.js
   TOTAL_SEATS: 100,
-  SEATS_BOOKED: 0,           // update with the REAL number of paid seats
+  SEATS_BOOKED: 0,           // fallback only: the live count comes from Razorpay via /api/seats
   RECENT: []                 // real attendees who agreed, e.g. ["Ravi K. · Student", "Sita P. · Working professional"]
 };
 /* ========================================================= */
@@ -770,10 +770,22 @@ const words = ["Android app","AI chatbot","quiz app","business app"]; let wi = 0
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { wi = (wi+1)%words.length; $("rot").textContent = words[wi]; }, 2200);
 
 /* seats */
-const booked = Math.max(0, Math.min(CONFIG.TOTAL_SEATS, CONFIG.SEATS_BOOKED)), pct = Math.round(booked/CONFIG.TOTAL_SEATS*100), left = CONFIG.TOTAL_SEATS - booked;
-$("left").textContent = left; $("pct").textContent = `${pct}% FILLED`;
-$("hurrySeats").textContent = " " + (booked ? `Only ${left} seats left` : `Only ${CONFIG.TOTAL_SEATS} seats per batch`);
-requestAnimationFrame(() => $("progBar").style.width = Math.max(pct,2) + "%");
+function showSeats(n){
+  const booked = Math.max(0, Math.min(CONFIG.TOTAL_SEATS, n|0)), pct = Math.round(booked/CONFIG.TOTAL_SEATS*100), left = CONFIG.TOTAL_SEATS - booked;
+  $("left").textContent = left; $("pct").textContent = `${pct}% FILLED`;
+  $("hurrySeats").textContent = " " + (booked ? `Only ${left} seats left` : `Only ${CONFIG.TOTAL_SEATS} seats per batch`);
+  requestAnimationFrame(() => $("progBar").style.width = Math.max(pct,2) + "%");
+  const st = document.querySelector(".seats .top em"); if (st) st.textContent = left ? "● SEATS ARE OPEN" : "● BATCH FULL";
+}
+/* real count of paid seats for this batch, from Razorpay via /api/seats */
+async function loadSeats(fresh){
+  try {
+    const r = await fetch("/api/seats" + (fresh ? "?t=" + Date.now() : ""));
+    const d = r.ok ? await r.json() : null;
+    if (d && Number.isFinite(d.booked)) showSeats(d.booked);
+  } catch {}
+}
+showSeats(CONFIG.SEATS_BOOKED); loadSeats();
 if (CONFIG.RECENT.length){
   const chips = CONFIG.RECENT.map(r => { const [n,role=""] = String(r).split("·").map(x=>x.trim()); return `<span><i>${esc(n[0]||"?")}</i>${esc(n)} <small>· ${esc(role)}</small> <b style="color:var(--lime)">✓</b></span>`; }).join("");
   $("recent").innerHTML = chips + chips; $("recentBox").hidden = false;
@@ -867,7 +879,7 @@ async function pay(v){
   let order;
   try {
     const r = await post("/api/create-order", { name:v.nm, email:v.em, whatsapp:v.wa, profession:v.pr, language:chosen });
-    if (r.status === 400 || r.status === 502){ setBusy(false); showError(r.data?.error || "Could not start the payment. Please try again."); return; }
+    if (r.status === 400 || r.status === 409 || r.status === 502){ setBusy(false); showError(r.data?.error || "Could not start the payment. Please try again."); return; }
     if (r.status !== 200 || !r.data?.orderId) throw new Error("online checkout unavailable");
     order = r.data;
     await loadCheckout();
@@ -884,6 +896,7 @@ async function pay(v){
       let ok = false, group = "";
       try { const d = (await post("/api/verify-payment", resp)).data; ok = d?.verified === true; group = ok && d.groupLink || ""; } catch {}
       const help = `Hi Lokesh, I paid ₹99 for the Sunday Android AI workshop.\nName: ${v.nm}\nWhatsApp: +91 ${v.wa}\nBatch: ${order.notes.batch}\nLanguage: ${chosen}\nPayment ID: ${resp.razorpay_payment_id}`;
+      if (ok) loadSeats(true);
       if (ok) showDone(v, "You're in, ", `Payment received. Your seat is booked for ${when()}. ${group ? "Last step: please join our WhatsApp group for the joining link and updates." : "Your joining link comes on WhatsApp."} Payment ID: ${resp.razorpay_payment_id}`, group ? "Send my details to Lokesh" : "Send confirmation on WhatsApp →", waLink(help), group);
       else showDone(v, "Checking your payment, ", `We could not confirm your payment automatically. Please do not pay again. Send us your Payment ID: ${resp.razorpay_payment_id}`, "Send details on WhatsApp →", waLink(help));
     }
