@@ -4,6 +4,7 @@ import { createHmac } from "node:crypto";
 import { POST as createOrder } from "../api/create-order.js";
 import { POST as verify } from "../api/verify-payment.js";
 import { batchCode } from "../api/_shared.js";
+import { countBooked } from "../api/seats.js";
 
 const req = body => new Request("http://x/api", { method: "POST", body: JSON.stringify(body) });
 const good = { name: "Test User", email: "t@example.com", whatsapp: "9000000000", profession: "Other", language: "Telugu" };
@@ -23,7 +24,10 @@ test("503 when keys are missing", async () => {
 test("amount is fixed by the server", async t => {
   setKeys();
   let sent;
-  t.mock.method(globalThis, "fetch", async (url, opts) => { sent = JSON.parse(opts.body); return Response.json({ id: "order_1", amount: sent.amount, currency: "INR" }); });
+  t.mock.method(globalThis, "fetch", async (url, opts) => {
+    if (!opts.body) return Response.json({ items: [] }); // seat count
+    sent = JSON.parse(opts.body); return Response.json({ id: "order_1", amount: sent.amount, currency: "INR" });
+  });
   const res = await createOrder(req({ ...good, amount: 1 }));
   assert.equal(res.status, 200);
   assert.equal(sent.amount, 9900);
@@ -58,4 +62,24 @@ test("batch rolls over after Sunday 6 PM IST", () => {
   assert.equal(batchCode(new Date("2026-12-17T06:00:00Z")), "SUNDAY-3JAN-4PM");   // before the first batch
   assert.equal(batchCode(new Date("2027-01-03T12:00:00Z")), "SUNDAY-3JAN-4PM");   // 5:30 PM IST
   assert.equal(batchCode(new Date("2027-01-03T12:31:00Z")), "SUNDAY-10JAN-4PM");  // 6:01 PM IST
+});
+
+test("seats count only captured, unrefunded payments of this batch", async t => {
+  const p = (o) => ({ status: "captured", amount: 9900, amount_refunded: 0, notes: { batch: "SUNDAY-3JAN-4PM" }, ...o });
+  t.mock.method(globalThis, "fetch", async () => Response.json({ items: [
+    p({}), p({}), p({ status: "failed" }), p({ amount_refunded: 9900 }), p({ notes: { batch: "SUNDAY-10JAN-4PM" } }), p({ amount: 100 }),
+  ] }));
+  assert.equal(await countBooked({ id: "a", secret: "b" }, "SUNDAY-3JAN-4PM"), 2);
+});
+
+test("no new order when the batch is full", async t => {
+  setKeys();
+  let ordered = false;
+  const full = Array.from({ length: 100 }, () => ({ status: "captured", amount: 9900, amount_refunded: 0, notes: { batch: batchCode() } }));
+  t.mock.method(globalThis, "fetch", async (url, opts) => {
+    if (!opts.body) return Response.json({ items: url.includes("skip=0") ? full : [] });
+    ordered = true; return Response.json({ id: "order_x", amount: 9900, currency: "INR" });
+  });
+  assert.equal((await createOrder(req(good))).status, 409);
+  assert.equal(ordered, false);
 });
