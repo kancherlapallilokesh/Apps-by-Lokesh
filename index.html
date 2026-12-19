@@ -297,7 +297,7 @@ details p{color:var(--mute);padding:0 0 22px;max-width:70ch}
 .in:focus-within{border-color:var(--lime)}
 .in svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .in input,.in select{flex:1;height:100%;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;outline:none;width:100%}
-.in select{appearance:none;cursor:pointer}.in select option{background:#111A2E}
+.in select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:30px}.in:has(select){position:relative}.in:has(select)::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color .2s}.in:has(select:focus)::after{border-color:var(--lime)}.in select option{background:#111A2E}
 .in.wa{border-color:var(--lb);background:rgba(155,233,49,.04)}
 .in.wa svg{stroke:var(--lime)}
 .in .cc{padding-right:12px;border-right:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;height:60%;display:flex;align-items:center}
