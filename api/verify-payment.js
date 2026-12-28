@@ -1,3 +1,4 @@
+import { waitUntil } from "@vercel/functions";
 import { json, keys, readJson, razorpay, validSignature } from "./_shared.js";
 import { markPaid } from "./_db.js";
 import { sendConfirmation } from "./_mail.js";
@@ -12,7 +13,8 @@ export async function POST(request) {
   console.log("Payment verified:", orderId, paymentId);
   const booking = await markPaid(orderId, paymentId, () => razorpay("/orders/" + encodeURIComponent(orderId), k));
   const groupLink = process.env.WHATSAPP_GROUP_LINK || "";
-  await sendConfirmation(booking, groupLink);
+  // Runs after the reply, so the buyer never waits for the email.
+  if (booking) waitUntil(sendConfirmation({ razorpay_order_id: orderId, razorpay_payment_id: paymentId, razorpay_signature: signature }));
   // The group link is only ever sent after a verified payment. Set WHATSAPP_GROUP_LINK in Vercel, never in the code.
   return json({ verified: true, paymentId, groupLink });
 }

@@ -4,11 +4,12 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { POST as createOrder } from "./api/create-order.js";
 import { POST as verifyPayment } from "./api/verify-payment.js";
+import { POST as bookingEmail } from "./api/booking-email.js";
 import { GET as seats } from "./api/seats.js";
 
 if (existsSync(new URL(".env", import.meta.url))) process.loadEnvFile(new URL(".env", import.meta.url));
 
-const api = { "/api/create-order": createOrder, "/api/verify-payment": verifyPayment };
+const api = { "/api/create-order": createOrder, "/api/verify-payment": verifyPayment, "/api/booking-email": bookingEmail };
 const pages = ["index", "terms", "privacy", "refund", "contact"];
 const port = Number(process.env.PORT) || 3000;
 

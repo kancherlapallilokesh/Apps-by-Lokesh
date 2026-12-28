@@ -1,8 +1,7 @@
-// Sends the booking confirmation from Gmail. An email problem must never affect a payment, so nothing here throws.
-// Set GMAIL_APP_PASSWORD in Vercel (a Google "App password", not the normal password), never in the code.
-import nodemailer from "nodemailer";
+// Sends the booking confirmation through a small Google Apps Script (gmail/Code.gs) that runs in appsbylokesh@gmail.com.
+// Set GMAIL_SCRIPT_URL in Vercel. No password is stored: the script asks /api/booking-email for the message, and that
+// only answers for a payment with a valid Razorpay signature. An email problem must never affect a payment.
 
-const FROM = "appsbylokesh@gmail.com";
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 export function confirmation({ name, batch_date, payment_id }, groupLink = "") {
@@ -45,14 +44,12 @@ ${groupLink ? `<p><a href="${esc(groupLink)}" style="display:inline-block;backgr
   return { subject: `Your webinar seat is confirmed: ${day}, 4 PM`, text, html };
 }
 
-export async function sendConfirmation(booking, groupLink, transport) {
-  const pass = (process.env.GMAIL_APP_PASSWORD || "").replace(/\s/g, "");
-  if (!pass || !booking?.email) return;
+export async function sendConfirmation(proof) {
+  const url = process.env.GMAIL_SCRIPT_URL;
+  if (!url) return;
   try {
-    transport ??= nodemailer.createTransport({ service: "gmail", auth: { user: FROM, pass },
-      connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000 });
-    await transport.sendMail({ from: { name: "Apps By Lokesh", address: FROM },
-      to: { name: "", address: booking.email }, ...confirmation(booking, groupLink) });
-    console.log("Confirmation email sent:", booking.payment_id);
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(proof), signal: AbortSignal.timeout(25000) });
+    console.log("Confirmation email:", proof.razorpay_payment_id, (await res.text()).slice(0, 100));
   } catch (err) { console.error("confirmation email:", err.message); }
 }

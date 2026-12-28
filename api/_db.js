@@ -40,3 +40,9 @@ export async function markPaid(orderId, paymentId, loadOrder) {
     return booking;
   } catch (err) { console.error("mark paid:", err.message); return null; }
 }
+
+export async function paidBooking(orderId, paymentId) {
+  const rows = await db("GET", `?order_id=eq.${encodeURIComponent(orderId)}&payment_id=eq.${encodeURIComponent(paymentId)}&status=eq.paid`,
+    undefined, "return=representation");
+  return rows?.[0] || null;
+}
