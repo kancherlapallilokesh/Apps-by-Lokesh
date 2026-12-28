@@ -26,13 +26,17 @@ export async function savePending(order, notes) {
   } catch (err) { console.error("save registration:", err.message); }
 }
 
+// Returns the booking the first time it becomes paid, otherwise null, so a repeated call never emails twice.
 // loadOrder is only called when the pending row is missing, to rebuild it from Razorpay.
 export async function markPaid(orderId, paymentId, loadOrder) {
   try {
     const paid = { status: "paid", payment_id: paymentId, paid_at: new Date().toISOString() };
-    const rows = await db("PATCH", `?order_id=eq.${encodeURIComponent(orderId)}`, paid, "return=representation");
-    if (!rows || rows.length) return;
+    const rows = await db("PATCH", `?order_id=eq.${encodeURIComponent(orderId)}&status=eq.pending`, paid, "return=representation");
+    if (!rows) return null;
+    if (rows.length) return rows[0];
     const order = await loadOrder();
-    await db("POST", "", { ...row(orderId, order.amount, order.notes), ...paid }, "return=minimal");
-  } catch (err) { console.error("mark paid:", err.message); }
+    const booking = { ...row(orderId, order.amount, order.notes), ...paid };
+    await db("POST", "", booking, "return=minimal"); // refused if this order is already saved
+    return booking;
+  } catch (err) { console.error("mark paid:", err.message); return null; }
 }
