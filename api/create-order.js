@@ -1,4 +1,5 @@
 import { PRICE_PAISE, PROFESSIONS, LANGUAGES, json, keys, readJson, razorpay, batchCode } from "./_shared.js";
+import { savePending } from "./_db.js";
 import { countBooked, TOTAL_SEATS } from "./seats.js";
 
 export async function POST(request) {
@@ -30,6 +31,7 @@ export async function POST(request) {
       receipt: `ws_${Date.now()}_${whatsapp.slice(-4)}`,
       notes,
     });
+    await savePending(order, notes);
     return json({ keyId: k.id, orderId: order.id, amount: order.amount, currency: order.currency, notes });
   } catch (err) {
     console.error("create-order:", err.message);

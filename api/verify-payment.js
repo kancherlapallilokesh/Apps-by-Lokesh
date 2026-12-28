@@ -1,4 +1,5 @@
-import { json, keys, readJson, validSignature } from "./_shared.js";
+import { json, keys, readJson, razorpay, validSignature } from "./_shared.js";
+import { markPaid } from "./_db.js";
 
 export async function POST(request) {
   const body = await readJson(request);
@@ -8,6 +9,7 @@ export async function POST(request) {
   if (!orderId || !paymentId || !signature) return json({ verified: false }, 400);
   if (!validSignature(orderId, paymentId, signature, k.secret)) return json({ verified: false }, 400);
   console.log("Payment verified:", orderId, paymentId);
+  await markPaid(orderId, paymentId, () => razorpay("/orders/" + encodeURIComponent(orderId), k));
   // The group link is only ever sent after a verified payment. Set WHATSAPP_GROUP_LINK in Vercel, never in the code.
   return json({ verified: true, paymentId, groupLink: process.env.WHATSAPP_GROUP_LINK || "" });
 }
