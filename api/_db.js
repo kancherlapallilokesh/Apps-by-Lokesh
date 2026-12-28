@@ -1,5 +1,7 @@
 // Saves webinar registrations in Supabase. A database problem must never stop a payment, so nothing here throws.
 // Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel, never in the code.
+import { batchDate } from "./_shared.js";
+
 async function db(method, query, body, prefer) {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
@@ -13,7 +15,7 @@ async function db(method, query, body, prefer) {
 }
 
 const row = (orderId, amountPaise, n = {}) => ({
-  order_id: orderId, amount_inr: amountPaise / 100, batch: n.batch || "",
+  order_id: orderId, amount_inr: amountPaise / 100, batch: n.batch || "", batch_date: batchDate(),
   name: n.name || "", email: n.email || "", whatsapp: n.whatsapp || "",
   profession: n.profession || "", language: n.language || "",
 });

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { POST as createOrder } from "../api/create-order.js";
+import { batchDate } from "../api/_shared.js";
 import { POST as verify } from "../api/verify-payment.js";
 
 const req = body => new Request("http://x/api", { method: "POST", body: JSON.stringify(body) });
@@ -28,8 +29,14 @@ test("saves a pending registration", async t => {
   assert.equal(res.status, 200);
   assert.equal(calls[0].body.order_id, "order_1");
   assert.equal(calls[0].body.amount_inr, 99);
+  assert.equal(calls[0].body.batch_date, batchDate());
   assert.equal(calls[0].body.whatsapp, "+919000000000");
   assert.ok(!(await res.text()).includes("sb_secret"));
+});
+
+test("batch date matches the batch", () => {
+  assert.equal(batchDate(new Date("2026-12-28T12:00:00Z")), "2027-01-03");
+  assert.equal(batchDate(new Date("2027-01-03T12:31:00Z")), "2027-01-10");
 });
 
 test("marks the registration paid", async t => {

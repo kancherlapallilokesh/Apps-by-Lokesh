@@ -44,7 +44,7 @@ export function validSignature(orderId, paymentId, signature, secret) {
 export const FIRST_BATCH = "2027-01-03"; // a Sunday. Keep the same as CONFIG.FIRST_BATCH on the website.
 
 // FIRST_BATCH, then the next Sunday batch (IST). Stays on today's batch until 6 PM, same rule as the website.
-export function batchCode(now = new Date()) {
+function batchDay(now) {
   const ist = new Date(now.getTime() + 330 * 60000);
   const d = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()));
   let add = (7 - ist.getUTCDay()) % 7;
@@ -52,6 +52,13 @@ export function batchCode(now = new Date()) {
   d.setUTCDate(d.getUTCDate() + add);
   const first = new Date(FIRST_BATCH + "T00:00:00Z");
   if (d < first) d.setTime(first.getTime());
+  return d;
+}
+
+export const batchDate = (now = new Date()) => batchDay(now).toISOString().slice(0, 10); // e.g. 2027-01-03
+
+export function batchCode(now = new Date()) {
+  const d = batchDay(now);
   const mon = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getUTCMonth()];
   return `SUNDAY-${d.getUTCDate()}${mon}-4PM`;
 }
